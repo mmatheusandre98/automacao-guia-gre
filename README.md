@@ -1,17 +1,7 @@
-# Automação da Guia GRE
+# Emitir Guia GRE
 
-Automação para gerar guias GRE no portal da Fazenda do Estado do Rio de Janeiro (SISGRE):
-https://www4.fazenda.rj.gov.br/sisgre-web/paginas/gerarGRE/guiaGREPub.jsf
+Lê os PDFs das Programações de Desembolso de Retenção (SIAFE-Rio) e emite uma guia GRE para cada uma no SISGRE (SEFAZ-RJ), baixando cada guia em PDF na pasta Downloads. Aceita várias PDs de uma vez.
 
-## Objetivo
+Página de instalação e tutorial (GitHub Pages): `index.html`. O botão é montado a partir de `gre.js`.
 
-1. Receber um PDF com os dados da guia.
-2. Extrair automaticamente os campos necessários.
-3. Preencher o formulário do site da SEFAZ-RJ.
-4. Gerar e baixar a guia na pasta **Downloads** do computador.
-
-A ideia é poupar tempo do usuário e da equipe, eliminando o preenchimento manual.
-
-## Status
-
-Em planejamento. A implementação ainda não foi iniciada.
+- `gre.js` – botão "Emitir GRE" (roda na página pública da Guia GRE do SISGRE)

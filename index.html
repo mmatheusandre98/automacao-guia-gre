@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emitir Guia GRE – PD → SISGRE</title>
+<style>
+  :root{--azul:#0b5cad;--azul-esc:#08427d;--azul-cl:#e8f1fb;--txt:#1d2733;--cinza:#5f6b7a;--borda:#d9e3ef}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif;color:var(--txt);background:#f4f7fb}
+  a{color:var(--azul)}
+  .topo{background:linear-gradient(135deg,var(--azul-esc),var(--azul));color:#fff;padding:48px 20px 64px}
+  .topo .in{max-width:900px;margin:0 auto}
+  .topo h1{margin:0 0 8px;font-size:34px;letter-spacing:-.5px}
+  .topo p{margin:0;font-size:18px;opacity:.92;max-width:640px}
+  .wrap{max-width:900px;margin:-36px auto 0;padding:0 20px 40px}
+  .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+  .resumo div{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:16px 18px;box-shadow:0 4px 14px rgba(11,92,173,.08)}
+  .resumo b{display:block;color:var(--azul);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  .resumo span{font-size:15px}
+  section{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:26px 28px;margin-bottom:22px;box-shadow:0 4px 14px rgba(11,92,173,.06)}
+  section h2{margin:0 0 4px;font-size:23px;display:flex;align-items:center;gap:12px}
+  section h2 .n{background:var(--azul);color:#fff;border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+  section .quando{color:var(--cinza);margin:0 0 18px 46px}
+  .passo{display:flex;gap:14px;margin:18px 0}
+  .passo .b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--azul);color:var(--azul);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+  .passo .c{flex:1;min-width:0}
+  .passo .c p{margin:0 0 6px}
+  kbd{background:#fff;border:1px solid #b9c6d6;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font:600 14px Consolas,monospace}
+  code{background:var(--azul-cl);color:var(--azul-esc);padding:1px 6px;border-radius:4px;font-size:14px;word-break:break-word}
+  .print{margin:12px 0 4px;border:1px solid var(--borda);border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .print img{display:block;width:100%;height:auto}
+  .legenda{font-size:13px;color:var(--cinza);margin:4px 0 0}
+  .botoes{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 6px}
+  .bm{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:8px;background:var(--azul);color:#fff!important;text-decoration:none;font-weight:600;font-size:16px;cursor:grab;box-shadow:0 3px 0 var(--azul-esc)}
+  .bm:active{cursor:grabbing}
+  .bm.sp{background:#1a73c9}
+  .navegador{border:1px solid var(--borda);border-radius:10px;overflow:hidden;margin:12px 0 4px;background:#fff;font-size:13px}
+  .navegador .barra{background:#eef2f7;padding:8px 12px;display:flex;gap:8px;align-items:center}
+  .navegador .url{flex:1;background:#fff;border-radius:16px;padding:4px 12px;color:#6b7785}
+  .navegador .fav{background:#f8fafc;border-top:1px solid #e3e9f0;padding:6px 12px;display:flex;gap:14px;align-items:center;color:#445;flex-wrap:wrap}
+  .navegador .fav .novo{background:var(--azul-cl);border:1px dashed var(--azul);color:var(--azul-esc);border-radius:6px;padding:2px 10px;font-weight:600}
+  .navegador .seta{color:var(--azul);font-weight:700}
+  .navegador .tela{height:56px;display:flex;align-items:center;justify-content:center;color:#9aa6b4}
+  .arquivo{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1px solid var(--borda);border-radius:10px;padding:10px 14px;margin:10px 0}
+  .arquivo .ic{width:34px;height:40px;border-radius:4px;background:#1d6f42;color:#fff;font:700 11px Arial;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;flex:none}
+  .excel{overflow:auto;border:1px solid var(--borda);border-radius:10px;margin:10px 0}
+  .excel table{border-collapse:collapse;font:13px Calibri,"Segoe UI",Arial;white-space:nowrap;width:100%}
+  .excel th{background:var(--azul);color:#fff;text-align:left;padding:5px 10px;font-weight:700}
+  .excel td{border-bottom:1px solid #edf1f5;padding:4px 10px}
+  .excel td.v{text-align:right}
+  .excel tr.tot td{font-weight:700;background:#f4f7fb}
+  .msgs{display:grid;gap:8px;margin:10px 0}
+  .msg{border-radius:8px;padding:9px 14px;font-size:15px}
+  .ok{background:#eaf6ec;color:#0f6b1f}.av{background:#fdecee;color:#9b1c28}.pe{background:#fff6e0;color:#7a5600}
+  .dica{background:var(--azul-cl);border-left:4px solid var(--azul);border-radius:6px;padding:12px 16px;margin:14px 0;font-size:15px}
+  .seguro{background:#fdecee;border-left:4px solid #c50f1f;border-radius:6px;padding:12px 16px;font-size:15px}
+  details{border:1px solid var(--borda);border-radius:8px;padding:10px 14px;margin:8px 0;background:#fff}
+  details summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 2px}
+  footer{max-width:900px;margin:0 auto;padding:10px 20px 30px;display:flex;justify-content:flex-end}
+  footer div{text-align:right;font-size:13px;color:var(--cinza);line-height:1.4}
+  footer b{color:var(--azul-esc)}
+  @media (max-width:700px){.resumo{grid-template-columns:1fr}section{padding:20px 18px}section .quando{margin-left:0}.topo h1{font-size:28px}}
+  .tab{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+  .tab th{background:var(--azul);color:#fff;text-align:left;padding:6px 10px}
+  .tab td{border-bottom:1px solid #edf1f5;padding:6px 10px;vertical-align:top}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="in">
+  <h1>Emitir Guia GRE</h1>
+  <p>Escolha os PDFs das Programações de Desembolso e as guias GRE saem prontas, em PDF, na pasta Downloads. Uma ou várias de uma vez.</p>
+</div></div>
+
+<div class="wrap">
+  <div class="resumo">
+    <div><b>Parte 1 · uma vez só</b><span>Colocar o botão nos favoritos</span></div>
+    <div><b>Parte 2 · no SIAFE</b><span>Salvar o PDF de cada PD</span></div>
+    <div><b>Parte 3 · no SISGRE</b><span>Escolher as PDs e emitir as guias</span></div>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>Instalar o botão</h2>
+    <p class="quando">Só na primeira vez. Leva 1 minuto. Não instala nenhum programa.</p>
+
+    <div class="passo"><div class="b">a</div><div class="c">
+      <p>Deixe a <b>barra de favoritos</b> aparecendo no navegador (Chrome ou Edge). Aperte ao mesmo tempo:</p>
+      <p><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></p>
+      <p class="legenda">Ela aparece logo abaixo da barra de endereço. Se sumir, aperte de novo.</p>
+    </div></div>
+
+    <div class="passo"><div class="b">b</div><div class="c">
+      <p><b>Clique, segure e arraste</b> o botão azul abaixo até a barra de favoritos, e solte. <u>Não clique</u> nele aqui nesta página.</p>
+      <div class="botoes">
+        <a class="bm" href="#" data-src="gre.js" title="Arraste para a barra de favoritos">🧾 Emitir GRE</a>
+      </div>
+      <p class="legenda">Depois de arrastar, a barra fica assim:</p>
+      <div class="navegador">
+        <div class="barra"><span>←&nbsp; →&nbsp; ⟳</span><span class="url">www4.fazenda.rj.gov.br/sisgre-web</span></div>
+        <div class="fav"><span>★ Favoritos</span><span class="seta">→</span><span class="novo">🧾 Emitir GRE</span></div>
+        <div class="tela">(página do site)</div>
+      </div>
+    </div></div>
+
+    <div class="dica">Pronto, não precisa fazer mais nada. O botão fica salvo no navegador e você usa sempre que precisar.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Salvar as PDs em PDF</h2>
+    <p class="quando">Para cada Programação de Desembolso de Retenção que vai virar guia.</p>
+
+    <div class="passo"><div class="b">a</div><div class="c">
+      <p>No <b>SIAFE</b>, imprima a <b>Programação de Desembolso</b> e salve em <b>PDF</b> (como você já faz hoje). Pode salvar várias PDs, um PDF para cada.</p>
+      <div class="arquivo"><div class="ic" style="background:#c50f1f">PDF</div><div><b>2026PD02760.pdf</b><br><span class="legenda">Programação de Desembolso de Retenção (SIAFE-Rio)</span></div></div>
+      <p class="legenda">O nome do arquivo não importa: o botão lê os dados de dentro do PDF.</p>
+    </div></div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Emitir as guias no SISGRE</h2>
+    <p class="quando">Sempre que precisar emitir guias GRE.</p>
+
+    <div class="passo"><div class="b">a</div><div class="c">
+      <p>Abra a página da Guia GRE: <a href="https://www4.fazenda.rj.gov.br/sisgre-web/paginas/gerarGRE/guiaGREPub.jsf" target="_blank" rel="noopener">www4.fazenda.rj.gov.br/sisgre-web/…/guiaGREPub.jsf</a>. Não precisa de login nem preencher nada.</p>
+      <p class="legenda">Se clicar no botão em outro site, ele pergunta se quer abrir essa página.</p>
+    </div></div>
+
+    <div class="passo"><div class="b">b</div><div class="c">
+      <p>Clique em <b>🧾 Emitir GRE</b> na barra de favoritos. Abre uma janela. Clique no quadro tracejado e escolha os PDFs das PDs (ou arraste os arquivos para dentro do quadro). <b>Pode escolher vários de uma vez.</b></p>
+      <p>Em segundos, aparece uma linha para cada PD com o que foi lido: número da PD, competência, processo, CPF/CNPJ, credor e valor. Confira. Se alguma PD estiver errada, tire da lista no <b>✖</b>.</p>
+    </div></div>
+
+    <div class="passo"><div class="b">c</div><div class="c">
+      <p>Clique em <b>Emitir guias</b> e confirme. As guias são emitidas uma de cada vez, e cada uma é baixada na pasta <b>Downloads</b>:</p>
+      <div class="arquivo"><div class="ic" style="background:#c50f1f">PDF</div><div><b>GRE - 2026PD02760 - FXX SEGURANCA E TRANSPORTE DE VALORES LTDA.pdf</b><br><span class="legenda">Pasta Downloads</span></div></div>
+      <div class="msgs">
+        <div class="msg ok">✔ <b>Emitida</b>: a guia está na pasta Downloads, com o nome mostrado.</div>
+        <div class="msg av">✖ <b>ERRO</b> ou <b>Não achei</b>: essa guia não foi emitida. As outras continuam normalmente. Veja "Se algo der errado".</div>
+      </div>
+      <div class="dica"><b>Só na primeira vez:</b> se o navegador perguntar se o site pode <b>baixar vários arquivos</b>, clique em <b>Permitir</b>.</div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2><span class="n">i</span>Como cada campo é preenchido</h2>
+    <table class="tab">
+      <tr><th>Campo do SISGRE</th><th>O que o botão coloca</th></tr>
+      <tr><td>Unidade Gestora Arrecadadora (UGA)</td><td>Sempre <code>999900 - TESOURO DO ESTADO DO RIO DE JANEIRO</code></td></tr>
+      <tr><td>Código de Recolhimento</td><td>Sempre <code>24002-8 - IRRF Outros Rendimentos - Principal</code></td></tr>
+      <tr><td>Competência</td><td>A <b>Competência</b> da PD (ex.: 11/2026)</td></tr>
+      <tr><td>Vencimento</td><td>Dia da emissão <b>+ 14 dias</b>. Se cair em sábado ou domingo, vai para a segunda-feira.</td></tr>
+      <tr><td>Informações Complementares</td><td>Número da PD na 1ª linha e número do processo na 2ª:<br><code>2026PD02760</code><br><code>SEI-040014/037189/2026</code></td></tr>
+      <tr><td>CNPJ ou CPF do Recolhedor</td><td>CPF ou CNPJ do <b>Credor</b> da PD</td></tr>
+      <tr><td>Nome do Recolhedor</td><td>O site preenche sozinho pelo CPF/CNPJ. Se não vier, usa o nome do credor da PD.</td></tr>
+      <tr><td>Valor Principal</td><td>O <b>Valor</b> da PD</td></tr>
+      <tr><td>Tipo de emissão</td><td><b>Emitir Guia</b></td></tr>
+    </table>
+    <div class="seguro">🔒 O botão só preenche o formulário público da Guia GRE e clica em <b>Emitir Guia</b>, depois que você confirma. Os PDFs das PDs são lidos no seu próprio computador e não são enviados para nenhum outro lugar.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">?</span>Se algo der errado</h2>
+    <details><summary>Apareceu "Não achei: ..." numa PD</summary>
+      <p>O PDF não parece uma Programação de Desembolso de Retenção do SIAFE, ou falta algum dado nele (competência, processo, credor ou valor). Confira o PDF. Se precisar, emita essa guia à mão.</p></details>
+    <details><summary>Apareceu "ERRO: o site demorou para responder"</summary>
+      <p>O SISGRE ficou lento. Feche a janela (×), recarregue a página (<kbd>F5</kbd>), clique no botão de novo e emita só as que deram erro.</p></details>
+    <details><summary>Apareceu "ERRO: o site não devolveu a guia"</summary>
+      <p>O SISGRE recusou os dados ou a página expirou. Recarregue a página (<kbd>F5</kbd>) e tente de novo. Se continuar, emita a guia à mão para ver a mensagem do site.</p></details>
+    <details><summary>O navegador baixou só a primeira guia</summary>
+      <p>O navegador bloqueou os downloads múltiplos. Clique no ícone de download bloqueado na barra de endereço, escolha <b>Permitir sempre</b> e emita de novo as que faltaram.</p></details>
+    <details><summary>O nome do recolhedor saiu diferente do credor da PD</summary>
+      <p>O nome vem do cadastro do próprio SISGRE pelo CPF/CNPJ. Quando for diferente, a janela mostra "(nome no site: ...)" ao lado da guia emitida.</p></details>
+    <details><summary>"PD repetida na lista"</summary>
+      <p>O mesmo número de PD foi escolhido duas vezes. Só a primeira é emitida.</p></details>
+  </section>
+
+</div>
+
+<footer><div>Feito por <b>Matheus André dos Santos Mendonça</b><br>ID 51612119</div></footer>
+<script>
+/* Monta o botao (favorito) a partir do arquivo gre.js deste site */
+document.querySelectorAll('a.bm[data-src]').forEach(function (a) {
+  a.style.opacity = '.5';
+  a.addEventListener('click', function (e) { e.preventDefault(); alert('Não clique aqui: arraste este botão para a barra de favoritos.'); });
+  fetch(a.dataset.src, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (c) {
+    c = c.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).join('\n');
+    a.href = 'javascript:' + encodeURIComponent(c);
+    a.style.opacity = '';
+  });
+});
+</script>
+</body>
+</html>
